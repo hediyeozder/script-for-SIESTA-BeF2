@@ -1,0 +1,38 @@
+SystemName          Beryllium fluoride molecule
+SystemLabel         BeF2
+NumberOfAtoms       3
+NumberOfSpecies     2
+
+NetCharge           0.0
+
+%block ChemicalSpeciesLabel
+ 1  4  Be      
+ 2  9  F
+%endblock ChemicalSpeciesLabel
+
+PAO.EnergyShift       0.01 Ry
+PAO.BasisSize         DZP
+SolutionMethod        diagon
+
+xc.functional         LDA
+xc.authors            PZ
+SpinPolarized         .true.
+MeshCutoff            200.00 Ry
+ElectronicTemperature 300.00 K
+MaxSCFIterations      100
+
+DM.NumberPulay        3
+DM.MixingWeight       0.1
+DM.Tolerance          1.d-4
+DM.UseSaveDM          .false.
+MD.TypeOfRun          cg
+MD.NumCGsteps         700
+MD.MaxCGDispl         0.1 Ang
+MD.MaxForceTol        0.01 eV/Ang
+
+AtomicCoordinatesFormat  Ang
+%block AtomicCoordinatesAndAtomicSpecies
+ 0.0  0.0  0.0  1 Be 1
+ 2.0  0.0  0.0  2 F 2
+ -2.0 0.0  0.0  2 F 3
+%endblock AtomicCoordinatesAndAtomicSpecies
